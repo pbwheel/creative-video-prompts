@@ -14,8 +14,8 @@ This is a **portable, prompt-only Agent Skill** that turns short-video ideas int
 tt-creative-video/
 ├── AGENTS.md                 # this file
 ├── LICENSE                   # MIT, holder: pbwheel
-├── README.zh-CN.md           # primary documentation (Chinese)
-├── README.md                 # English mirror
+├── README.md                 # primary documentation (Chinese, GitHub default render)
+├── README.en.md              # English mirror
 ├── package.json              # version + metadata only (no build step)
 ├── .gitignore
 ├── assets/examples/          # sample Gate-3 outputs (text, no media)
@@ -65,7 +65,7 @@ Platform interface descriptor (display name, short description, default prompt).
 
 ## Documentation
 
-- `README.zh-CN.md` is the primary doc; `README.md` is its English mirror. Keep both in sync when you change capabilities or the style table.
+- `README.md` is the primary doc (Chinese, the file GitHub renders by default); `README.en.md` is its English mirror. Keep both in sync when you change capabilities or the style table.
 - Example outputs live in `assets/examples/` as **text only** (no generated images). Regenerate them if the Gate-3 format changes.
 
 ## Releasing
