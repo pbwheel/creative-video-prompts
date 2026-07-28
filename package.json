@@ -1,6 +1,6 @@
 {
-  "name": "creative-video-prompts",
-  "version": "1.0.0",
+  "name": "tt-creative-video",
+  "version": "1.1.0",
   "description": "Turn short-video ideas into approved visual direction and copy-ready first/last-frame image and video prompts (prompt-only, no media generation).",
   "license": "MIT",
   "private": true,

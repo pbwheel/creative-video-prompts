@@ -1,4 +1,8 @@
 # Changelog
+## v1.1.0 (2026-07-28)
+
+- Renamed the skill and repository from `creative-video-prompts` to `tt-creative-video`. Update install commands and the `$tt-creative-video` invocation token accordingly.
+
 
 ## v1.0.0 (2026-07-28)
 

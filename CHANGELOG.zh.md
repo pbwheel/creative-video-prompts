@@ -1,4 +1,8 @@
 # 更新日志
+## v1.1.0 (2026-07-28)
+
+- 技能与仓库名由 `creative-video-prompts` 更名为 `tt-creative-video`；请相应更新安装命令与 `$tt-creative-video` 调用 token。
+
 
 ## v1.0.0 (2026-07-28)
 

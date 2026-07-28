@@ -1,4 +1,4 @@
-# creative-video-prompts
+# tt-creative-video
 
 把短视频想法，转成「已确认的视觉方向 + 可直接复制的首尾帧图片 Prompt 与视频 Prompt」。
 
@@ -24,37 +24,37 @@
 
 ```bash
 # 安装到当前项目（自动识别你的 agent）
-npx skills add pbwheel/creative-video-prompts
+npx skills add pbwheel/tt-creative-video
 
 # 或全局安装，对所有项目生效
-npx skills add pbwheel/creative-video-prompts -g
+npx skills add pbwheel/tt-creative-video -g
 
 # 指定 agent
-npx skills add pbwheel/creative-video-prompts --agent claude-code
-npx skills add pbwheel/creative-video-prompts --agent cursor
+npx skills add pbwheel/tt-creative-video --agent claude-code
+npx skills add pbwheel/tt-creative-video --agent cursor
 
 # 先看看仓库里有什么
-npx skills add pbwheel/creative-video-prompts --list
+npx skills add pbwheel/tt-creative-video --list
 ```
 
 安装位置：Claude Code 写入 `.claude/skills/`，Cursor / Codex 类写入 `.agents/skills/`（加 `-g` 为用户级 `~/` 安装）。
 
 ### 方式二：手动复制
 
-把仓库里的 `skills/creative-video-prompts/` 整个目录，复制到你的 `.claude/skills/` 或 `.agents/skills/` 下即可。
+把仓库里的 `skills/tt-creative-video/` 整个目录，复制到你的 `.claude/skills/` 或 `.agents/skills/` 下即可。
 
 ### 方式三：把仓库 URL 丢给 agent
 
 直接把下面这句话发给 agent，让它自己读取技能：
 
-> Read https://github.com/pbwheel/creative-video-prompts and follow its `skills/creative-video-prompts/SKILL.md` to turn this short-video idea into approved image and video prompts: 「……」
+> Read https://github.com/pbwheel/tt-creative-video and follow its `skills/tt-creative-video/SKILL.md` to turn this short-video idea into approved image and video prompts: 「……」
 
 ## 工作原理
 
-技能本体位于 `skills/creative-video-prompts/`：
+技能本体位于 `skills/tt-creative-video/`：
 
 ```
-skills/creative-video-prompts/
+skills/tt-creative-video/
 ├── SKILL.md                  # 入口：编排整体流程
 ├── references/
 │   ├── style-selection.md     # 风格总表 + 路由规则

@@ -4,14 +4,14 @@ Guidance for AI coding agents (Claude Code, Cursor, Codex, etc.) working in this
 
 ## What this repo is
 
-This is a **portable, prompt-only Agent Skill** that turns short-video ideas into approved visual direction plus copy-ready first/last-frame **image prompts** and **video prompts**. It is packaged for installation via `npx skills add pbwheel/creative-video-prompts`.
+This is a **portable, prompt-only Agent Skill** that turns short-video ideas into approved visual direction plus copy-ready first/last-frame **image prompts** and **video prompts**. It is packaged for installation via `npx skills add pbwheel/tt-creative-video`.
 
 **Hard boundary:** the skill *designs prompts only*. It never calls image/video generation tools, never generates media, never creates project directories, contact sheets, or QA files. Preserve this boundary in every change.
 
 ## Repository layout
 
 ```
-creative-video-prompts/
+tt-creative-video/
 ├── AGENTS.md                 # this file
 ├── LICENSE                   # MIT, holder: pbwheel
 ├── README.zh-CN.md           # primary documentation (Chinese)
@@ -22,7 +22,7 @@ creative-video-prompts/
 ├── .gitignore
 ├── assets/examples/          # sample Gate-3 outputs (text, no media)
 └── skills/
-    └── creative-video-prompts/   # the skill itself (npx skills locates it here)
+    └── tt-creative-video/   # the skill itself (npx skills locates it here)
         ├── SKILL.md               # entry point + three-gate flow
         ├── references/
         │   ├── style-selection.md  # master style table + routing rules

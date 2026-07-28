@@ -1,4 +1,4 @@
-# creative-video-prompts
+# tt-creative-video
 
 Turn a short-video idea into **approved visual direction + copy-ready first/last-frame image prompts and a video prompt**.
 
@@ -24,37 +24,37 @@ Give it a short-video idea ("information anxiety, I want to hit pause"), an opin
 
 ```bash
 # Install into the current project (auto-detects your agent)
-npx skills add pbwheel/creative-video-prompts
+npx skills add pbwheel/tt-creative-video
 
 # Or install globally, for every project
-npx skills add pbwheel/creative-video-prompts -g
+npx skills add pbwheel/tt-creative-video -g
 
 # Target a specific agent
-npx skills add pbwheel/creative-video-prompts --agent claude-code
-npx skills add pbwheel/creative-video-prompts --agent cursor
+npx skills add pbwheel/tt-creative-video --agent claude-code
+npx skills add pbwheel/tt-creative-video --agent cursor
 
 # Just list what's in the repo first
-npx skills add pbwheel/creative-video-prompts --list
+npx skills add pbwheel/tt-creative-video --list
 ```
 
 Install path: `.claude/skills/` for Claude Code, `.agents/skills/` for Cursor / Codex-style agents (add `-g` for user-level `~/` install).
 
 ### Option 2: Manual copy
 
-Copy the `skills/creative-video-prompts/` directory from this repo into your `.claude/skills/` or `.agents/skills/`.
+Copy the `skills/tt-creative-video/` directory from this repo into your `.claude/skills/` or `.agents/skills/`.
 
 ### Option 3: Hand the repo URL to your agent
 
 Paste this to your agent and let it fetch the skill itself:
 
-> Read https://github.com/pbwheel/creative-video-prompts and follow its `skills/creative-video-prompts/SKILL.md` to turn this short-video idea into approved image and video prompts: "…"
+> Read https://github.com/pbwheel/tt-creative-video and follow its `skills/tt-creative-video/SKILL.md` to turn this short-video idea into approved image and video prompts: "…"
 
 ## How it works
 
-The skill lives in `skills/creative-video-prompts/`:
+The skill lives in `skills/tt-creative-video/`:
 
 ```
-skills/creative-video-prompts/
+skills/tt-creative-video/
 ├── SKILL.md                  # Entry point — orchestrates the whole flow
 ├── references/
 │   ├── style-selection.md     # Master style table + routing rules

@@ -1,4 +1,4 @@
 interface:
   display_name: "Creative Video Prompts"
   short_description: "为创意短视频设计视觉风格、视觉隐喻、首尾帧与视频提示词"
-  default_prompt: "Use $creative-video-prompts to turn this short-video idea into approved visual direction and copy-ready image and video prompts."
+  default_prompt: "Use $tt-creative-video to turn this short-video idea into approved visual direction and copy-ready image and video prompts."

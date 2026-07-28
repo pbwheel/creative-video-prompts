@@ -1,5 +1,5 @@
 ---
-name: creative-video-prompts
+name: tt-creative-video
 description: Use when a user wants visual-style direction, visual metaphors, first-frame and last-frame image prompts, or video prompts for a short creative video, B-roll clip, spoken line, opinion, or abstract idea, including “创意视频 prompt”, “视频视觉风格”, “视觉隐喻”, “首尾帧 prompt”, “一图双帧”, “双图端点”, “creative video prompt”, “拼贴类型”, “黏土类型”, “黏土动画”, “毛毡类型”, “布艺”, “织物定格”, “collage”, “claymation”, “felt animation”.
 ---
 
