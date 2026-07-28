@@ -16,8 +16,6 @@ tt-creative-video/
 ├── LICENSE                   # MIT, holder: pbwheel
 ├── README.zh-CN.md           # primary documentation (Chinese)
 ├── README.md                 # English mirror
-├── CHANGELOG.zh.md           # Chinese changelog
-├── CHANGELOG.md              # English changelog
 ├── package.json              # version + metadata only (no build step)
 ├── .gitignore
 ├── assets/examples/          # sample Gate-3 outputs (text, no media)
@@ -68,15 +66,14 @@ Platform interface descriptor (display name, short description, default prompt).
 ## Documentation
 
 - `README.zh-CN.md` is the primary doc; `README.md` is its English mirror. Keep both in sync when you change capabilities or the style table.
-- Update `CHANGELOG.zh.md` and `CHANGELOG.md` together on every user-facing change.
 - Example outputs live in `assets/examples/` as **text only** (no generated images). Regenerate them if the Gate-3 format changes.
 
 ## Releasing
 
 - Bump `"version"` in `package.json` following semver.
-- Add matching entries to both changelogs.
+- Record user-facing changes in **commit messages** (and optionally annotated tags); there is no `CHANGELOG` file — the git history is the changelog.
 - Commit with a clear message, then `git push` to `main`.
-- Tagging releases is optional but recommended: `git tag vX.Y.Z && git push --tags`.
+- Tagging releases is recommended: `git tag vX.Y.Z && git push --tags`.
 
 ## License
 

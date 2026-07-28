@@ -8,7 +8,7 @@ Turn a short-video idea into **approved visual direction + copy-ready first/last
 ![Best with Opus 4.8](https://img.shields.io/badge/Best%20with-Opus%204.8-d97757)
 ![Harness](https://img.shields.io/badge/Cursor%20%C2%B7%20Claude%20Code%20%C2%B7%20Codex-supported-1f6feb)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Changelog](CHANGELOG.md)
+[English](README.md) · [简体中文](README.zh-CN.md)
 
 ## What it does
 

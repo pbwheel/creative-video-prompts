@@ -8,7 +8,7 @@
 ![Best with Opus 4.8](https://img.shields.io/badge/Best%20with-Opus%204.8-d97757)
 ![Harness](https://img.shields.io/badge/Cursor%20%C2%B7%20Claude%20Code%20%C2%B7%20Codex-supported-1f6feb)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [更新日志](CHANGELOG.zh.md)
+[English](README.md) · [简体中文](README.zh-CN.md)
 
 ## 它能做什么
 
