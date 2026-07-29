@@ -11,10 +11,9 @@ Turn a user-specified **tangible material or traditional physical medium** into 
 [English](README.en.md) · [简体中文](README.md)
 
 <p align="center">
-  <img src="assets/examples/soft-clay-stop-motion.gif" height="260" alt="Soft Clay Stop-Motion">
-  <img src="assets/examples/handmade-torn-paper.gif" height="260" alt="Handmade Torn-Paper">
-  <img src="assets/examples/ink-wash-animation.gif" height="260" alt="Ink Wash Animation">
-  <img src="assets/examples/sand-silhouette-animation.gif" height="260" alt="Sand Silhouette Animation">
+  <img src="assets/examples/halftone-paper-collage.gif" height="260" alt="Halftone Paper-Collage">
+  <img src="assets/examples/xerox-punk-collage.gif" height="260" alt="Xerox Punk Collage">
+  <img src="assets/examples/editorial-minimal-collage.gif" height="260" alt="Editorial Minimal Collage">
 </p>
 
 ## What it does
