@@ -10,6 +10,13 @@
 
 [English](README.en.md) · [简体中文](README.md)
 
+<p align="center">
+  <img src="assets/examples/soft-clay-stop-motion.gif" height="260" alt="Soft Clay Stop-Motion">
+  <img src="assets/examples/handmade-torn-paper.gif" height="260" alt="Handmade Torn-Paper">
+  <img src="assets/examples/ink-wash-animation.gif" height="260" alt="Ink Wash Animation">
+  <img src="assets/examples/sand-silhouette-animation.gif" height="260" alt="Sand Silhouette Animation">
+</p>
+
 ## 它能做什么
 
 输入一个创意概念、口播或观点，或已锁定的材质族 / 具体工艺 / 视觉命题 / 首尾状态 / 时长 / 画幅 / 参考素材，它会通过三段式确认流程，产出：
@@ -17,6 +24,14 @@
 - **材质工艺**：从 9 个材质族 / 工艺中推荐最匹配的候选（跨材质推荐 3 个，指定材质族则只在该族内推荐），并说明理由、材质特征、色彩方向、运动语言与取舍；
 - **视觉隐喻**：2–3 个方向，每个含核心意思、开场状态、结尾状态与核心变化动作；
 - **可直接复制的 Prompt**：自包含的「图片 Prompt」+「视频 Prompt」+「建议上传的图片」清单，模型无关，不依赖聊天上下文。
+
+## 核心特性
+
+- **首尾帧双端点 Prompt**：默认交付「一图双帧」——整张约 9:8 的 two-panel reference sheet，左格为完整开场帧、右格为完整结尾帧，中间仅有共享背景形成的窄 gutter；上传视频模型后抽取单格做全屏连续变化，避免分屏穿帮。当你明确要求两张图（或目标模型需要双端点输入）时，自动切换为「首帧 + 尾帧」两个各自独立、自包含的图片 Prompt。
+- **画幅随你定**：默认竖屏 9:16，支持横屏 16:9、方形 1:1 等任意画幅。画幅写进共享不变量，图片两格与视频全屏保持一致；视频 Prompt 内置 `no split screen, no diptych layout, no side-by-side panels…` 版式禁令，确保始终是单一全屏画面。
+- **时长随你定**：未指定时约 10 秒；视频 Prompt 按时间 / 阶段拆解动作，含运动语言、节奏与结尾停留。
+- **自包含、模型无关**：每个 Prompt 内嵌全部视觉不变量（材质特征、色彩方向、光影、构图、锁定摄影机、Avoid 清单），不引用聊天上下文，可直接粘贴进任意图像 / 视频模型。
+- **固定素材命名，跨阶段不冲突**：`Source Image A`（你提供的素材）→ `Generated Endpoint Sheet`（图片模型产出）→ `Reference Image 1`（上传视频模型后的引用名）；双图端点模式另有 `Reference Image 2`。
 
 ## 安装
 
@@ -93,6 +108,28 @@ skills/tt-material-animation/
 | Felt & Textile / 毛毡与织物 | Felt Textile Stop-Motion | 毛毡动画、布艺定格 | 治愈、亲密、童趣 | 容易扁平化或布料失控 |
 | Sand & Granular / 沙粒与颗粒 | Sand Silhouette Animation | 沙画动画、沙粒定格 | 记忆、消逝、时间 | 容易变成烟雾或液体 |
 | Ink & Wet Media / 水墨与湿性媒介 | Ink Wash Animation | 水墨动画、墨迹动画 | 情绪、诗意、记忆 | 容易退化成普通流体特效 |
+
+## 效果展示
+
+9 种已登记工艺，一一对应：
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="assets/examples/halftone-paper-collage.gif" width="230" alt="Halftone Paper-Collage"><br><sub><b>Halftone Paper-Collage</b><br>半调纸拼贴</sub></td>
+    <td align="center"><img src="assets/examples/xerox-punk-collage.gif" width="230" alt="Xerox Punk Collage"><br><sub><b>Xerox Punk Collage</b><br>复印朋克</sub></td>
+    <td align="center"><img src="assets/examples/editorial-minimal-collage.gif" width="230" alt="Editorial Minimal Collage"><br><sub><b>Editorial Minimal Collage</b><br>编辑极简拼贴</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/examples/handmade-torn-paper.gif" width="230" alt="Handmade Torn-Paper"><br><sub><b>Handmade Torn-Paper</b><br>手工撕纸</sub></td>
+    <td align="center"><img src="assets/examples/risograph-animation.gif" width="230" alt="Risograph Animation"><br><sub><b>Risograph Animation</b><br>孔版印刷动画</sub></td>
+    <td align="center"><img src="assets/examples/soft-clay-stop-motion.gif" width="230" alt="Soft Clay Stop-Motion"><br><sub><b>Soft Clay Stop-Motion</b><br>软陶定格</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/examples/felt-textile-stop-motion.gif" width="230" alt="Felt Textile Stop-Motion"><br><sub><b>Felt Textile Stop-Motion</b><br>毛毡动画</sub></td>
+    <td align="center"><img src="assets/examples/sand-silhouette-animation.gif" width="230" alt="Sand Silhouette Animation"><br><sub><b>Sand Silhouette Animation</b><br>沙画动画</sub></td>
+    <td align="center"><img src="assets/examples/ink-wash-animation.gif" width="230" alt="Ink Wash Animation"><br><sub><b>Ink Wash Animation</b><br>水墨动画</sub></td>
+  </tr>
+</table>
 
 ## 使用示例
 
