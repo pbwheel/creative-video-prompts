@@ -1,16 +1,18 @@
 {
-  "name": "tt-creative-video",
-  "version": "1.1.0",
-  "description": "Turn short-video ideas into approved visual direction and copy-ready first/last-frame image and video prompts (prompt-only, no media generation).",
+  "name": "tt-material-animation",
+  "version": "2.0.0",
+  "description": "Turn a user-specified tangible material or traditional physical medium into an approved material technique, visual metaphor, and copy-ready first/last-frame image and video prompts (prompt-only, no media generation).",
   "license": "MIT",
   "private": true,
   "keywords": [
     "agent-skill",
     "video-prompts",
-    "creative-video",
-    "claude",
-    "cursor",
     "image-prompt",
-    "storyboard"
+    "material-animation",
+    "claymation",
+    "stop-motion",
+    "animation-prompts",
+    "claude",
+    "cursor"
   ]
 }

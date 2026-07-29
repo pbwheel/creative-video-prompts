@@ -1,0 +1,4 @@
+interface:
+  display_name: "TT Material Animation"
+  short_description: "为实体材质与传统媒介设计首尾帧和动画提示词"
+  default_prompt: "Use $tt-material-animation to turn this material-animation idea into an approved technique, visual metaphor, and copy-ready image and video prompts."
