@@ -18,7 +18,7 @@ tt-design/
 ├── README.en.md              # English mirror
 ├── package.json              # version + metadata only (no build step)
 ├── .gitignore
-├── assets/examples/          # sample Gate-3 outputs (text, no media)
+├── assets/examples/          # sample Gate-3 outputs (example-*.md) + demo GIFs shown in the READMEs
 └── skills/
     └── tt-material-animation/   # the skill itself (npx skills locates it here)
         ├── SKILL.md               # entry point + three-gate flow
@@ -42,7 +42,7 @@ tt-design/
 - The default endpoint is the **two-panel endpoint sheet** (one image, left = opening frame, right = ending frame). The explicit "dual-image endpoint" exception exists only when the user asks for two images.
 
 ### Material contracts — `references/materials/<family>/<technique>.md`
-Each contract defines the visual signature for one specific material technique using these sections: `Signature`, `Color/light/composition`, `Motion`, `Endpoint design`, `Prompt requirements`, `Avoid`. Only read a contract after its technique is confirmed (see routing).
+Each contract defines the visual signature for one specific material technique using these sections: `Signature`, `Color, light, and composition`, `Motion`, `Endpoint design`, `Prompt requirements`, `Avoid`, `Failure correction`. Only read a contract after its technique is confirmed (see routing).
 
 ### `references/material-selection.md` — the routing table
 One row per supported material. Columns: 材质族 (family), 具体工艺 (technique), 常见别名 (aliases — used as triggers), 最适合 (best for), 材质特征 (material traits), 色彩方向 (color), 运动语言 (motion), 主要取舍 (trade-off), 确认后读取 (path to the contract file). This is the single source of truth for what materials exist.
@@ -60,7 +60,7 @@ Platform interface descriptor (display name, short description, default prompt).
 
 ## Adding a new material technique
 
-1. Create `references/materials/<family>/<technique-slug>.md` with the standard sections (Signature, Color/light/composition, Motion, Endpoint design, Prompt requirements, Avoid).
+1. Create `references/materials/<family>/<technique-slug>.md` with the standard sections (Signature; Color, light, and composition; Motion; Endpoint design; Prompt requirements; Avoid; Failure correction).
 2. Add one row to `references/material-selection.md` with its family, canonical name, Chinese + English aliases (these are triggers), best-for, traits, color, motion, trade-off, and the `确认后读取` path.
 3. Make aliases discoverable — include both Chinese and English forms users are likely to say.
 4. Do **not** modify `SKILL.md`'s trigger `description` frontmatter unless the new technique needs a new activation keyword.
@@ -68,7 +68,7 @@ Platform interface descriptor (display name, short description, default prompt).
 ## Documentation
 
 - `README.md` is the primary doc (Chinese, the file GitHub renders by default); `README.en.md` is its English mirror. Keep both in sync when you change capabilities or the material table.
-- Example outputs live in `assets/examples/` as **text only** (no generated images). Regenerate them if the Gate-3 format changes.
+- Example outputs live in `assets/examples/`: `example-*.md` are sample Gate-3 text outputs (regenerate them if the Gate-3 format changes); the `*.gif` files are demo clips embedded in the READMEs — keep the GIF filenames stable, or update both READMEs when they change.
 
 ## Releasing
 

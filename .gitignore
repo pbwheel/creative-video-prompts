@@ -12,3 +12,6 @@ designs/
 # Editor
 .idea/
 .vscode/
+
+# Local agent workspace memory
+.workbuddy/

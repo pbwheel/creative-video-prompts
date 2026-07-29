@@ -21,7 +21,7 @@ Turn a user-specified **tangible material or traditional physical medium** into 
 
 Give it a creative concept, spoken line, or opinion, or already-locked material family / concrete technique / visual proposition / opening & ending states / duration / aspect ratio / reference asset. Through a three-gate confirmation flow it produces:
 
-- **Material technique**: recommends the best-matching candidates from 9 material families/techniques (3 across families, or within one family if you named it), with reasoning, material traits, color direction, motion language, and trade-offs;
+- **Material technique**: recommends the best-matching candidates from 9 techniques across 7 material families (3 across families, or within one family if you named it), with reasoning, material traits, color direction, motion language, and trade-offs;
 - **Visual metaphor**: 2–3 directions, each with a core meaning, opening state, ending state, and key change action;
 - **Copy-ready prompts**: self-contained **Image Prompt** + **Video Prompt** + **images-to-upload** list, model-agnostic and free of chat-context dependencies.
 
