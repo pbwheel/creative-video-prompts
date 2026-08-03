@@ -1,22 +1,23 @@
 ---
 name: tt-material-animation
-description: Use when a user wants prompt-only animation direction, visual metaphors, endpoint image prompts, or video prompts driven by a supported tangible material or traditional physical medium, including material animation/材质动画; Halftone Paper-Collage/半调纸拼贴/Halftone Collage; Xerox Punk Collage/复印朋克/施乐拼贴/Xerox Collage; Editorial Minimal Collage/编辑极简拼贴/Minimal Editorial Collage; Handmade Torn-Paper/手工撕纸/Torn-Paper Animation; Risograph Animation/孔版印刷动画/Riso Animation; Soft Clay Stop-Motion/软陶定格/黏土动画/Claymation/Clay Stop-Motion; Felt Textile Stop-Motion/毛毡动画/布艺定格/织物定格/Felt Animation/Textile Stop-Motion; Sand Silhouette Animation/沙画动画/沙粒定格/Sand Animation/Sand Art Animation; and Ink Wash Animation/水墨动画/墨迹动画/Ink Animation/Ink Wash. Do not use for general video-style requests or when the user asks to generate media.
+description: Use when a user wants animation direction, visual metaphors, endpoint image prompts, optional endpoint image generation, or video prompts driven by a supported tangible material or traditional physical medium, including material animation/材质动画; Halftone Paper-Collage/半调纸拼贴/Halftone Collage; Xerox Punk Collage/复印朋克/施乐拼贴/Xerox Collage; Editorial Minimal Collage/编辑极简拼贴/Minimal Editorial Collage; Handmade Torn-Paper/手工撕纸/Torn-Paper Animation; Risograph Animation/孔版印刷动画/Riso Animation; Soft Clay Stop-Motion/软陶定格/黏土动画/Claymation/Clay Stop-Motion; Felt Textile Stop-Motion/毛毡动画/布艺定格/织物定格/Felt Animation/Textile Stop-Motion; Sand Silhouette Animation/沙画动画/沙粒定格/Sand Animation/Sand Art Animation; and Ink Wash Animation/水墨动画/墨迹动画/Ink Animation/Ink Wash. Do not use for general video-style requests or requests to generate a finished video.
 ---
 
 # TT Material Animation
 
-把用户指定的实体材质或传统物理媒介转换为经过确认的具体动画工艺、视觉隐喻，以及可直接复制的首尾帧图片 Prompt 与视频 Prompt。只设计 Prompt，不生成媒体。
+把用户指定的实体材质或传统物理媒介转换为经过确认的具体动画工艺、视觉隐喻，以及可直接复制的首尾帧图片 Prompt 与视频 Prompt。当前会话存在 `image_gen` 且用户明确同意时，也可以直接生成端点图片；不生成视频。
 
 ## 触发边界
 
-- 用户明确指定支持的材质族或具体工艺，或明确要求推荐、比较材质，并且只需要视觉方向、首尾帧 Prompt 或视频 Prompt：使用本 Skill。
-- 用户要求实际生成图片或视频：退出本 Skill，改用媒体生成能力。
+- 用户明确指定支持的材质族或具体工艺，或明确要求推荐、比较材质，并且需要视觉方向、首尾帧 Prompt、端点图片或视频 Prompt：使用本 Skill。
+- 用户要求实际生成端点图片：只有当前会话存在 `image_gen` 时才可在本 Skill 的确认流程内生成。
+- 用户要求实际生成视频：退出本 Skill，改用视频生成能力。
 
 ## 输入与输出
 
 - 输入可以是创意概念、口播或观点，也可以包含已锁定的材质族、具体工艺、视觉命题、首尾状态、时长、画幅和参考素材。
-- 输出由当前 Gate 决定：材质工艺候选、视觉隐喻候选，或最终图片 Prompt、视频 Prompt 与上传素材建议。
-- 不生成媒体，不创建项目文件，不运行生成模型。
+- 输出由当前 Gate 决定：材质工艺候选、视觉隐喻候选、端点图片、最终图片 Prompt、视频 Prompt 或上传素材建议。
+- 除已确认的 `image_gen` 分支外不生成媒体；不创建项目文件，不调用视频生成模型。
 
 ## Required references
 
@@ -32,10 +33,11 @@ description: Use when a user wants prompt-only animation direction, visual metap
 - 明确要求推荐或比较材质：按 Gate 1 的跨材质规则推荐具体工艺并等待确认。
 - 只有创意概念，未指定支持材质，也未要求推荐材质：请用户指定支持的材质或明确要求材质建议，不进行通用视频风格推荐。
 - 已指定支持的具体工艺，但视觉隐喻、开场或结尾仍未确定：进入 Gate 2。
-- 已指定支持的具体工艺，并明确核心表达或视觉命题、开场状态、结尾状态：视为工艺与隐喻均已确认，读取对应工艺契约后直接进入 Gate 3。
+- 已指定支持的具体工艺，并明确核心表达或视觉命题、开场状态、结尾状态：视为工艺与隐喻均已确认，读取对应工艺契约后直接进入 Gate 3 的工具可用性路由。
 - 用户提供完整分镜、具体工艺与核心表达时，保留其锁定条件，不另加隐喻候选或改写叙事逻辑。
 - 用户指定未登记材质或工艺时，不编造契约；说明当前不支持，只有用户要求替代方案时才推荐最接近的已登记材质。
-- 用户明确要求直接生成媒体：退出本 prompt-only 流程，改用实际媒体生成能力。
+- 用户明确要求生成端点图片：保留该意图，完成尚未确认的 Gate 后进入 Gate 3 的工具可用性路由；没有 `image_gen` 时说明无法直接生成并交付原 Gate 3。
+- 用户明确要求生成视频：退出本流程，改用实际视频生成能力。
 
 ## Gate 1：确认材质工艺
 
@@ -68,7 +70,22 @@ description: Use when a user wants prompt-only animation direction, visual metap
 
 输出后停止。此阶段不提供图片 Prompt 或视频 Prompt。只有用户明确选择或确认一个隐喻后才能进入 Gate 3；用户输入已经同时明确核心表达、开场和结尾时，视为已完成该确认。
 
-## Gate 3：合并交付
+## Gate 3：图片与视频交付
+
+### 工具可用性路由
+
+进入 Gate 3 时检查当前会话的可调用工具列表，不通过 shell、环境变量或宿主名称推断是否为 Codex：
+
+- 没有 `image_gen`：直接进入“合并交付”，不增加确认步骤。
+- 有 `image_gen`：询问用户是否直接生成端点图片，并推荐“两张独立的首帧图和尾帧图”，说明其端点质量与后续视频输入通常优于一图双帧；一图双帧仍可选。输出后停止。
+- 用户拒绝直接生成：进入“合并交付”。
+- 用户同意直接生成：必须确认采用“双图端点”还是“一图双帧”，再进入“直接生成图片”。用户已经明确生成意图或端点模式时，不重复确认已锁定的选择。
+
+工具存在只代表能力可用，不代表用户授权。未获得明确生成授权与端点模式确认前，不调用 `image_gen`。
+
+### 合并交付
+
+此分支仅适用于没有 `image_gen` 或用户拒绝直接生成。
 
 按顺序输出且只输出以下三个一级标题：
 
@@ -111,9 +128,28 @@ description: Use when a user wants prompt-only animation direction, visual metap
 
 时长遵循用户输入；未指定时约 10 秒。画幅遵循用户输入；未指定时为 9:16。
 
-## 默认端点：一图双帧
+### 直接生成图片
 
-除非用户明确要求生成两张图片，输出一个 `two-panel reference sheet` 图片 Prompt：
+此分支仅适用于当前会话存在 `image_gen`，且用户已明确同意生成并确认端点模式。
+
+- 先按“图片 Prompt 内部顺序”准备自包含 Prompt，再调用 `image_gen`。
+- 双图端点：使用两个独立、自包含的 Prompt 分别生成首帧图与尾帧图；两个 Prompt 都重复全部共享视觉不变量。推荐此模式，但不代替用户确认。
+- 一图双帧：使用一个自包含的 `two-panel reference sheet` Prompt 生成 `Generated Endpoint Sheet`。
+- 展示生成结果后停止并等待图片确认。用户要求修改时，只修订图片 Prompt 并重新生成，继续停留在本阶段。
+- 图片确认前不输出视频 Prompt 或建议上传的图片。
+
+### 图片确认后的视频交付
+
+只有用户明确确认生成图片无误后，按顺序输出且只输出以下两个一级标题：
+
+1. `视频 Prompt`
+2. `建议上传的图片`
+
+视频 Prompt 必须自包含，并以用户最终确认的图片为端点参考。双图端点分别命名为 `Reference Image 1`（首帧）与 `Reference Image 2`（尾帧）；一图双帧仍命名为 `Reference Image 1`，并沿用抽取单格与禁止分屏约束。
+
+## 合并交付的默认端点：一图双帧
+
+没有直接调用 `image_gen` 时，除非用户明确要求生成两张图片，输出一个 `two-panel reference sheet` 图片 Prompt：
 
 - 左格是完整的 9:16 开场帧，右格是完整的 9:16 结尾帧。
 - 两格等宽等高，整张约 9:8，中间只有共享背景形成的窄 gutter。
@@ -136,14 +172,16 @@ description: Use when a user wants prompt-only animation direction, visual metap
 
 这是模型无关的故事板约定，不保证精确锁定首尾帧。
 
-## 明确例外：双图端点
+## 双图端点
 
-仅在用户明确说"生成两张图片""分别生成首尾帧"，或指定模型要求两个端点输入时，输出：
+在合并交付分支，仅当用户明确说"生成两张图片""分别生成首尾帧"，或指定模型要求两个端点输入时，输出：
 
 - 一个独立、自包含的首帧 Prompt
 - 一个独立、自包含的尾帧 Prompt
 
 两个 Prompt 都重复全部共享视觉不变量。将生成的首帧上传到视频模型后称为 `Reference Image 1`，尾帧称为 `Reference Image 2`；视频 Prompt 明确前者是开场端点，后者是结尾端点。
+
+在直接生成图片分支，优先推荐双图端点；用户确认该模式后，分别调用 `image_gen` 生成两张独立图片，并沿用相同的参考图命名。
 
 ## 建议上传的图片
 
@@ -152,32 +190,40 @@ description: Use when a user wants prompt-only animation direction, visual metap
 - 图片生成阶段：列出需要作为 `Source Image A` 等输入的用户素材；无需素材时明确写"无需上传"。
 - 视频生成阶段：默认上传图片模型生成的 `Generated Endpoint Sheet`，并在视频 Prompt 中称为 `Reference Image 1`。
 - 双图端点模式：上传生成的首帧和尾帧，分别称为 `Reference Image 1` 与 `Reference Image 2`。
+- 直接生成图片分支：只列出用户最终确认的生成结果，不把被否决或已替换的版本列为参考图。
 - 不建议与用户意图无关的素材，不编造用户已经拥有的图片。
 
 ## 状态修订
 
 - 修改材质工艺候选：停留在 Gate 1。
 - 修改视觉隐喻：停留在 Gate 2。
+- 直接生成的图片未确认：停留在 Gate 3 的图片阶段。
+- 用户取消直接生成：转入 Gate 3 的合并交付。
+- 图片确认后只修改视频措辞：只重写视频交付。
 - 批量任务只推进已确认条目。
 - Gate 3 后修改材质工艺：回到 Gate 1。
 - Gate 3 后修改隐喻：回到 Gate 2。
-- 只修改措辞或端点格式：直接重写 Gate 3。
+- 合并交付后只修改措辞或端点格式：直接重写 Gate 3。
+- 直接生成后修改端点模式：回到图片阶段，按新模式重新生成并等待图片确认。
 - 用户催促不构成跳过确认的授权。
 
 ## 边界
 
-- 不调用图片或视频生成工具。
-- 不创建媒体、项目目录、contact sheet 或 QA 文件。
-- 不运行 API、模型、Python、ffmpeg 或环境检查。
+- 只有当前会话存在 `image_gen`，且用户明确同意生成并确认端点模式时，才调用图片生成工具。
+- 不调用视频生成工具。
+- 不生成视频，不创建项目目录、contact sheet 或 QA 文件。
+- 不通过 shell、环境变量、Python 或 API 探测宿主或工具；只读取当前会话暴露的工具能力。
 - 不宣称模型具有未确认的端点锁定能力。
-- 用户要求直接生成媒体时，改用实际媒体生成能力，不继续本 prompt-only 流程。
+- 用户要求生成视频时，改用实际视频生成能力，不在本 Skill 内调用。
 
 ## 常见错误
 
 - 用户指定未登记材质或工艺却直接进入 Gate 2：回到输入路由，不混用或临时编造契约。
 - Gate 1 就输出故事内容：删除隐喻与 Prompt，只保留当前路由要求的工艺候选；跨材质请求为 3 个，材质族请求只返回该族已登记工艺，单工艺材质族为 1 个。
 - Gate 2 未确认就输出 Prompt：回到隐喻候选并停止。
-- 默认输出两个图片 Prompt：恢复为一个一图双帧 Prompt。
+- 合并交付默认输出两个图片 Prompt：恢复为一个一图双帧 Prompt。
+- 检测到 `image_gen` 就自动生成：回到工具可用性路由，等待用户明确确认生成与端点模式。
+- 直接生成分支在图片确认前输出视频 Prompt：删除视频内容，停留在图片阶段。
 - 一图双帧进入视频画面：强化抽取单格、全屏化与禁止分屏约束。
 - Prompt 依赖聊天上下文：在每个 Prompt 内补齐全部视觉不变量。
 - 混用材质工艺契约：只采用已确认具体工艺文件中的视觉签名。
@@ -190,7 +236,8 @@ description: Use when a user wants prompt-only animation direction, visual metap
 - 确认当前 Gate，并保留用户已经锁定的条件。
 - Gate 1：候选全部来自 `material-selection.md`，数量符合材质路由规则，输出后停止。
 - Gate 2：只读取一个已确认工艺契约，提供 2–3 个隐喻，输出后停止。
-- Gate 3：只使用三个规定的一级标题；图片和视频 Prompt 均自包含。
+- Gate 3 合并交付：只使用三个规定的一级标题；图片和视频 Prompt 均自包含。
+- Gate 3 直接生成：图片确认前不输出视频 Prompt；图片确认后只使用两个规定的一级标题。
 - 检查端点模式、素材命名、时长和画幅是否一致。
 - 检查视频 Prompt 是否把参考图定义为参考输入，而不是视频中的分屏画面。
-- 检查没有调用媒体工具、编造模型能力或遗漏无法满足的用户条件。
+- 检查图片工具调用是否同时满足 `image_gen` 可用、用户授权和端点模式已确认；检查没有调用视频生成工具、编造模型能力或遗漏无法满足的用户条件。

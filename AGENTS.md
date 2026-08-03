@@ -4,9 +4,9 @@ Guidance for AI coding agents (Claude Code, Cursor, Codex, etc.) working in this
 
 ## What this repo is
 
-This is a **portable, prompt-only Agent Skill** that turns a user-specified tangible material or traditional physical medium into an approved material technique, visual metaphor, and copy-ready first/last-frame **image prompts** and **video prompts**. It is packaged for installation via `npx skills add pbwheel/tt-design`.
+This is a **portable, prompt-first Agent Skill** that turns a user-specified tangible material or traditional physical medium into an approved material technique, visual metaphor, and copy-ready first/last-frame **image prompts** and **video prompts**. When the current session exposes `image_gen`, it can optionally generate endpoint images after explicit user approval. It is packaged for installation via `npx skills add pbwheel/tt-design`.
 
-**Hard boundary:** the skill *designs prompts only*. It never calls image/video generation tools, never generates media, never creates project directories, contact sheets, or QA files. Preserve this boundary in every change.
+**Hard boundary:** the skill may call only `image_gen`, only after explicit user approval and endpoint-mode confirmation. It never calls video-generation tools, never generates video, and never creates project directories, contact sheets, or QA files. Preserve this boundary in every change.
 
 ## Repository layout
 
@@ -37,9 +37,9 @@ tt-design/
 - Entry point. Defines the **input-completeness routing** and the three gates:
   - **Gate 1** confirm material technique → stops for confirmation.
   - **Gate 2** confirm visual metaphor → stops for confirmation.
-  - **Gate 3** merge & deliver (`Image Prompt` / `Video Prompt` / `Images to upload`), both prompts fully self-contained.
+  - **Gate 3** conditionally generates and confirms endpoint images when `image_gen` is available and approved; otherwise it merges and delivers (`Image Prompt` / `Video Prompt` / `Images to upload`).
 - Keep the "stop and wait for confirmation" discipline. Do not skip gates even if the user rushes.
-- The default endpoint is the **two-panel endpoint sheet** (one image, left = opening frame, right = ending frame). The explicit "dual-image endpoint" exception exists only when the user asks for two images.
+- Without direct image generation, the default endpoint is the **two-panel endpoint sheet** (one image, left = opening frame, right = ending frame). With approved `image_gen`, recommend two independent endpoint images but require the user to confirm the endpoint mode.
 
 ### Material contracts — `references/materials/<family>/<technique>.md`
 Each contract defines the visual signature for one specific material technique using these sections: `Signature`, `Color, light, and composition`, `Motion`, `Endpoint design`, `Prompt requirements`, `Avoid`, `Failure correction`. Only read a contract after its technique is confirmed (see routing).
@@ -53,7 +53,7 @@ Platform interface descriptor (display name, short description, default prompt).
 ## Conventions
 
 - **Language:** skill content is Chinese. Keep it Chinese. Add English aliases to the routing table only where they aid discovery.
-- **Prompt-only:** never add steps that call tools, generate media, or create files/directories.
+- **Prompt-first:** only the confirmed `image_gen` branch may call an image tool. Never call video-generation tools or create project directories, contact sheets, or QA files.
 - **Don't pre-load:** never read a material contract "for comparison" or load all contracts at once. Load only the one referenced by `确认后读取` after confirmation.
 - **Self-contained prompts:** every delivered image/video prompt must embed all visual invariants; never depend on chat context.
 - **Gate discipline:** preserve the explicit stop-and-confirm boundaries in `SKILL.md`.

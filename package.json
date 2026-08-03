@@ -1,7 +1,7 @@
 {
   "name": "tt-material-animation",
-  "version": "2.0.0",
-  "description": "Turn a user-specified tangible material or traditional physical medium into an approved material technique, visual metaphor, and copy-ready first/last-frame image and video prompts (prompt-only, no media generation).",
+  "version": "2.1.0",
+  "description": "Turn a tangible material or traditional physical medium into an approved technique, visual metaphor, endpoint images when image_gen is available, and copy-ready image and video prompts.",
   "license": "MIT",
   "private": true,
   "keywords": [
