@@ -13,7 +13,7 @@
 <p align="center">
   <img src="assets/examples/halftone-paper-collage.gif" height="260" alt="Halftone Paper-Collage">
   <img src="assets/examples/xerox-punk-collage.gif" height="260" alt="Xerox Punk Collage">
-  <img src="assets/examples/editorial-minimal-collage.gif" height="260" alt="Editorial Minimal Collage">
+  <img src="assets/examples/soft-clay-stop-motion.gif" height="260" alt="Soft Clay Stop-Motion">
 </p>
 
 ## 它能做什么
@@ -153,3 +153,11 @@ skills/tt-material-animation/
 ## License
 
 [MIT](LICENSE) · Copyright (c) 2026 pbwheel。
+
+## 参考的开源项目
+
+本技能的「纸张摄影拼贴（Paper & Photo Collage）」材质族与三闸门确认流程，在设计思路上参考了以下开源项目：
+
+| 项目 | 说明 | 主要启发 |
+| --- | --- | --- |
+| [gbro-collage-broll](https://github.com/pyang5166/gbro-collage-broll) | 半调纸拼贴 B-roll 生成 skill：三闸门审批，Gemini Omni Flash 首尾帧组装动画 | 三阶段「隐喻确认 → 静帧确认 → 视频生成」审批机制；半调纸拼贴的视觉语言与逐件滑入组装的定格质感 |

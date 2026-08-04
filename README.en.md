@@ -13,7 +13,7 @@ Turn a user-specified **tangible material or traditional physical medium** into 
 <p align="center">
   <img src="assets/examples/halftone-paper-collage.gif" height="260" alt="Halftone Paper-Collage">
   <img src="assets/examples/xerox-punk-collage.gif" height="260" alt="Xerox Punk Collage">
-  <img src="assets/examples/editorial-minimal-collage.gif" height="260" alt="Editorial Minimal Collage">
+  <img src="assets/examples/soft-clay-stop-motion.gif" height="260" alt="Soft Clay Stop-Motion">
 </p>
 
 ## What it does
@@ -153,3 +153,11 @@ Full examples: [`assets/examples/`](assets/examples/).
 ## License
 
 [MIT](LICENSE) · Copyright (c) 2026 pbwheel.
+
+## References
+
+This skill's Paper & Photo Collage family and three-gate confirmation flow were inspired by the following open-source project in their design:
+
+| Project | Description | Key inspiration |
+| --- | --- | --- |
+| [gbro-collage-broll](https://github.com/pyang5166/gbro-collage-broll) | A halftone paper-collage B-roll skill: three-gate approval, Gemini Omni Flash first/last-frame assembly animation | The three-stage "metaphor confirmation → still-frame confirmation → video generation" approval mechanism; the visual language of halftone paper collage and the stop-motion texture of elements sliding in one by one to assemble |
